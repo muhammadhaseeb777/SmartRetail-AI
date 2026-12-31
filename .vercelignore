@@ -1,0 +1,7 @@
+model.joblib
+data/raw_data.csv
+notebooks/
+*.ipynb
+data/popularity_chart.html
+requirements-training.txt
+.venv/
