@@ -1,1 +1,28 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SmartRetail AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 12h18l-2 13H9L7 12Z" stroke="currentColor" stroke-width="2"/><path d="M12 13V9a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        <span>SmartRetail <b>AI</b></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">Predict</a>
+        <a class="{{ 'active' if request.endpoint == 'analytics' else '' }}" href="{{ url_for('analytics') }}">Analytics</a>
+        <a class="{{ 'active' if request.endpoint == 'about' else '' }}" href="{{ url_for('about') }}">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <footer><div class="container">SmartRetail AI · Data Science Technologies semester project</div></footer>
+</body>
+</html>

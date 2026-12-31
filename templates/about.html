@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}About · SmartRetail AI{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow"><span class="dot"></span> PROJECT INFORMATION</p><h1>Data and methodology</h1><p class="lead">How SmartRetail AI collects data and produces its predictions.</p></section>
+<article class="card prose">
+  <h2>Source</h2>
+  <p>Product metadata comes from the <a href="https://world.openbeautyfacts.org/">Open Beauty Facts</a> public API. The Python collector retrieves category-filtered product records and saves them as CSV. The database is available under the ODbL.</p>
+  <p><a href="https://openfoodfacts.github.io/openfoodfacts-server/api/">API documentation</a> · <a href="https://world.openbeautyfacts.org/terms-of-use">Terms of use</a></p>
+  <h2>Labels</h2>
+  <p>Products with 1–2 unique scans are Low, 3–9 are Medium, and 10 or more are High. Products without an observed scan count are excluded.</p>
+  <h2>Model</h2>
+  <p>Decision Tree, KNN and Random Forest were compared using three-fold cross-validation. Random Forest was selected and tuned with grid search. Held-out accuracy was 62.69% and macro F1 was 54.38%.</p>
+  <h2>Limitations</h2>
+  <p>Scan counts reflect app activity and vary by region. They cannot establish sales demand. The sample is not representative of every retail market. Predictions are for coursework and need validation against sales data before business use.</p>
+</article>
+{% endblock %}

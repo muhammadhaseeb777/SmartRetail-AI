@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Prediction · SmartRetail AI{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> SMARTRETAIL AI</p>
+    <h1>Product demand classification</h1>
+    <p class="lead">Enter product details to estimate its scan-based popularity.</p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 220 150" fill="none" aria-hidden="true">
+    <circle cx="121" cy="74" r="66" stroke="#67c8b5" stroke-opacity=".35"/>
+    <circle cx="121" cy="74" r="49" stroke="#67c8b5" stroke-opacity=".25"/>
+    <path d="M45 122h151" stroke="#8dd7c6" stroke-opacity=".65" stroke-width="2"/>
+    <rect x="78" y="41" width="48" height="78" rx="11" fill="#a8e1d2"/>
+    <rect x="87" y="28" width="30" height="16" rx="4" fill="#54b8a3"/>
+    <rect x="83" y="65" width="38" height="30" rx="4" fill="#e9f8f2"/>
+    <path d="M91 76h21m-21 7h15" stroke="#358d7a" stroke-width="2" stroke-linecap="round"/>
+    <rect x="130" y="76" width="46" height="43" rx="8" fill="#55baa5"/>
+    <rect x="127" y="68" width="52" height="13" rx="4" fill="#a8e1d2"/>
+    <path d="M138 94h30m-26 7h22" stroke="#e9f8f2" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="54" cy="48" r="4" fill="#67c8b5"/>
+    <circle cx="187" cy="44" r="3" fill="#a8e1d2"/>
+  </svg>
+</section>
+<section class="workspace">
+  <div class="card form-card">
+    <div class="card-heading"><span class="step">01</span><div><h2>Product details</h2><p>Enter the information used by the model.</p></div></div>
+    <p class="demo-link"><a href="{{ url_for('home', demo=1) }}">Fill an example product →</a></p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('home') }}">
+      <div class="fields">
+        <label>Product name
+          <input name="product_name" required maxlength="120" placeholder="e.g. Gentle Shampoo" value="{{ form.get('product_name', '') }}">
+        </label>
+        <label>Brand
+          <input name="brand" required maxlength="120" placeholder="e.g. Example Brand" value="{{ form.get('brand', '') }}">
+        </label>
+        <label>Category
+          <input name="category" list="categories" required maxlength="120" placeholder="Choose or enter category" value="{{ form.get('category', '') }}">
+          <datalist id="categories">{% for item in categories %}<option value="{{ item }}">{% endfor %}</datalist>
+        </label>
+        <label>Packaging
+          <input name="packaging" list="packages" required maxlength="120" placeholder="e.g. plastic" value="{{ form.get('packaging', '') }}">
+          <datalist id="packages">{% for item in packages %}<option value="{{ item }}">{% endfor %}</datalist>
+        </label>
+        <label>Package quantity
+          <input name="quantity_value" type="number" min="0.01" step="any" placeholder="e.g. 250" value="{{ form.get('quantity_value', '') }}">
+        </label>
+        <label>Quantity unit
+          <select name="quantity_unit">{% for unit in units %}<option value="{{ unit }}" {{ 'selected' if form.get('quantity_unit') == unit else '' }}>{{ unit }}</option>{% endfor %}</select>
+        </label>
+        <label>Category tags
+          <input name="category_count" type="number" min="0" max="200" required value="{{ form.get('category_count', 1) }}">
+          <small>Number of category tags</small>
+        </label>
+        <label>Label tags
+          <input name="label_count" type="number" min="0" max="200" required value="{{ form.get('label_count', 0) }}">
+          <small>Number of labels, such as vegan</small>
+        </label>
+        <label>Countries
+          <input name="country_count" type="number" min="0" max="200" required value="{{ form.get('country_count', 1) }}">
+          <small>Number of listed countries</small>
+        </label>
+      </div>
+      <button type="submit">Predict popularity <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+  <aside class="side">
+    <div class="card result-card">
+      <div class="card-heading"><span class="step">02</span><div><h2>Prediction result</h2><p>Model output for your product.</p></div></div>
+      {% if result %}
+        <div class="result-label {{ result['class']|lower }}">{{ result['class'] }} popularity</div>
+        <p class="muted">Model class scores</p>
+        {% for score in result.scores %}
+          <div class="bar-label"><span>{{ score.name }}</span><b>{{ score.percent }}%</b></div>
+          <div class="track"><span style="width:{{ score.percent }}%"></span></div>
+        {% endfor %}
+      {% else %}
+        <div class="empty-state"><span class="empty-icon" aria-hidden="true">▥</span><p>Enter product details and select Predict popularity to see the result.</p></div>
+      {% endif %}
+    </div>
+    <div class="note"><b>About this estimate</b><p>Popularity is based on Open Beauty Facts scan counts. It does not measure actual sales.</p><a href="{{ url_for('about') }}">Read methodology →</a></div>
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Analytics · SmartRetail AI{% endblock %}
+{% block content %}
+<section class="hero"><p class="eyebrow"><span class="dot"></span> DATA EXPLORATION</p><h1>Retail analytics</h1><p class="lead">Explore the cleaned beauty-product dataset used for training.</p></section>
+<div class="stats">
+  <div class="stat"><span>Clean products</span><strong>{{ total }}</strong></div>
+  <div class="stat"><span>Low popularity</span><strong>{{ classes.get('Low', 0) }}</strong></div>
+  <div class="stat"><span>Medium popularity</span><strong>{{ classes.get('Medium', 0) }}</strong></div>
+  <div class="stat"><span>High popularity</span><strong>{{ classes.get('High', 0) }}</strong></div>
+</div>
+<div class="workspace analytics-grid">
+  <section class="card"><h2>Class distribution</h2><p class="muted">Number of products in each scan-popularity class.</p>
+    {% for bar in class_bars %}<div class="bar-label"><span>{{ bar.name }}</span><b>{{ bar.count }}</b></div><div class="track"><span style="width:{{ bar.width }}%"></span></div>{% endfor %}
+  </section>
+  <section class="card"><h2>Top categories</h2><p class="muted">Most frequent categories in the clean sample.</p>
+    {% for bar in category_bars %}<div class="bar-label"><span>{{ bar.name }}</span><b>{{ bar.count }}</b></div><div class="track"><span style="width:{{ bar.width }}%"></span></div>{% endfor %}
+  </section>
+</div>
+{% endblock %}
